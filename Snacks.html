@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snacks Recipes - GreenBite</title>
+    <meta name="description" content="Healthy snack recipes for a quick energy boost. From energy bites to roasted chickpeas, discover nutritious snack ideas.">
+    <meta name="keywords" content="healthy snacks, quick snacks, energy bites, roasted chickpeas, nutritious snack">
+
+    <link rel="icon" type="image/x-icon" href="./Icon.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4ade80">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./recipes_page.css">
+
+    <script src="./script.js"></script>
+    <script src="./recipes.js"></script>
+    <script src="./Snacks.js"></script>
+</head>
+
+<body>
+    <!--Navigation-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./Icon.png" alt="GreenBite Logo" class="logo-img">
+                <span class="logo-text">GreenBite</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./recipes_page.html" class="nav-link">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Calculator_page.html" class="nav-link">Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Workout_page.html" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Mindfulness_page.html" class="nav-link">Mindfulness</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Contact_page.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="categories-main-section">
+    <div class="container">
+
+        <!-- Search Bar -->
+    <div class="search-bar-container">
+        <div class="search-bar">
+            <div class="search-input-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search lunch recipes..." id="lunchSearch">
+            </div>
+            <button class="search-btn" onclick="performSearch()">Search</button>
+            <select id="sortFilter" class="category-select">
+                <option value="quick">Quick & Easy</option>
+                <option value="protein">High Protein</option>
+                <option value="vegan">Vegan</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Snacks Recipes Section -->
+    <section class="categories-main-section">
+        <div class="container">
+            <h2 class="section-title">Snacks Recipe Collection</h2>
+            <div class="category-grid" id="snacksRecipesGrid">
+
+                <!-- Energy Bites -->
+                <a href="./Energy_Bites.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Energy_Bites.jpg" alt="Energy Bites">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Energy Bites</h3>
+                        <p class="category-description">No-bake bites with oats, nut butter, and honey for a quick energy boost</p>
+                    </div>
+                </a>
+
+                <!-- Kale Chips -->
+                <a href="./Kale_Chips.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Kale_chips.jpg" alt="Kale Chips">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Kale Chips</h3>
+                        <p class="category-description">Crispy baked kale seasoned lightly with olive oil and sea salt</p>
+                    </div>
+                </a>
+
+                <!-- Hummus with Veggie Sticks -->
+                <a href="./Hummus_with_Veggie_Sticks.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Hummus_with_Veggie_sticks.png" alt="Hummus with Veggie Sticks">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Hummus with Veggie Sticks</h3>
+                        <p class="category-description">Protein-rich hummus served with fresh carrot, cucumber, and celery sticks</p>
+                    </div>
+                </a>
+
+                <!-- Greek Yogurt Parfait -->
+                <a href="./Greek_Yogurt_Parfait.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Greek_Yogurt_Parfait.jpg" alt="Greek Yogurt Parfait">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Greek Yogurt Parfait</h3>
+                        <p class="category-description">Layered Greek yogurt with berries and granola for a satisfying snack</p>
+                    </div>
+                </a>
+
+                <!-- Avocado Rice Cakes -->
+                <a href="./Avocado_Rice_Cakes.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Avocado_Rice_Cakes.jpg" alt="Avocado Rice Cakes">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Avocado Rice Cakes</h3>
+                        <p class="category-description">Whole-grain rice cakes topped with creamy avocado and cherry tomatoes</p>
+                    </div>
+                </a>
+
+                <!-- Roasted Chickpeas -->
+                <a href="./Roasted_Chickpeas.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Roasted_Chickpeas.webp" alt="Roasted Chickpeas">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Roasted Chickpeas</h3>
+                        <p class="category-description">Crunchy, spiced chickpeas roasted to perfection for a high-protein snack</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    </div>
+</section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="./Icon.png" alt="GreenBite Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">GreenBite</span>
+                    </div>
+                    <p class="footer-tagline">Your journey to healthy living starts here</p>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="./recipes_page.html">Recipes</a>
+                        <a href="./Calculator_page.html">Calculator</a>
+                        <a href="./Workout_page.html">Workouts</a>
+                        <a href="./Mindfulness_page.html">Mindfulness</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="./Contact_page.html">Contact Us</a>
+                        <a href="#" id="scrollToNewsletter">Newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get healthy tips delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Your email address" 
+                                required 
+                                class="newsletter-input"
+                                id="newsletterEmail"
+                            >
+                            <button type="submit" class="newsletter-btn">Join</button>
+                        </div>
+                    </form>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Email">✉</a>
+                    <a href="#" class="social-icon" aria-label="Contact">📞</a>
+                    <a href="#" class="social-icon" aria-label="Website">🌐</a>
+                </div>
+            </div>
+        </div>
+    </footer> 
+
+</body>
+</html>

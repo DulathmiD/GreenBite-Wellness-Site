@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Recipes - GreenBite</title>
+    <meta name="description" content="Discover delicious and nutritious recipes for every meal. Browse our collection of healthy breakfast, lunch, dinner, and snack recipes.">
+    <meta name="keywords" content="healthy recipes, nutritious meals, cooking, breakfast, lunch, dinner, snacks, diet">     
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes">
+   
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="./Icon.png">  
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4ade80">  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+   
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./recipes_page.css">
+
+    <script src="./script.js"></script>
+    <script src="./recipes.js"></script>
+
+</head>
+
+<body>
+     <!--Navigation-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./Icon.png" alt="GreenBite Logo" class="logo-img">
+                <span class="logo-text">GreenBite</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./recipes_page.html" class="nav-link">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Calculator_page.html" class="nav-link">Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Workout_page.html" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Mindfulness_page.html" class="nav-link">Mindfulness</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Contact_page.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="lighthouse-fallback" style="display:block; width:0; height:0; overflow:hidden;">
+    <p>Healthy Recipes</p>
+</div>
+
+
+    
+
+    <section class="categories-main-section">
+    <div class="container">
+
+        <!-- Search Bar -->
+    <div class="search-bar-container">
+        <div class="search-bar">
+            <div class="search-input-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search lunch recipes..." id="lunchSearch">
+            </div>
+            <button class="search-btn" onclick="performSearch()">Search</button>
+            <select id="sortFilter" class="category-select">
+                <option value="quick">Quick & Easy</option>
+                <option value="protein">High Protein</option>
+                <option value="vegan">Vegan</option>
+            </select>
+        </div>
+    </div>
+
+       
+
+        <!-- Section Title -->
+        <h2 class="section-title">Our Recipe Collection</h2>
+
+        <!-- Categories Grid -->
+        <div class="category-grid">
+            
+            <a href="./Breakfast.html" class="category-box">
+                <div class="category-image">
+                    <img src="./Breakfast.jpg" alt="Breakfast Recipes">
+                </div>
+                <div class="category-info">
+                    <h3 class="category-title">Breakfast</h3>
+                    <p class="category-description">Start your day right with nutritious breakfast recipes</p>
+                </div>
+            </a>
+
+            <a href="./Lunch.html" class="category-box">
+                <div class="category-image">
+                    <img src="./Lunch.jpg" alt="Lunch Recipes">
+                </div>
+                <div class="category-info">
+                    <h3 class="category-title">Lunch</h3>
+                    <p class="category-description">Nutritious lunch options for balanced meals</p>
+                </div>
+            </a>
+
+            <a href="./Dinner.html" class="category-box">
+                <div class="category-image">
+                    <img src="./Dinner.jpg" alt="Dinner Recipes">
+                </div>
+                <div class="category-info">
+                    <h3 class="category-title">Dinner</h3>
+                    <p class="category-description">Healthy dinner ideas for light, fulfilling meals</p>
+                </div>
+            </a>
+
+            <a href="./Snacks.html" class="category-box">
+                <div class="category-image">
+                    <img src="./Snakcs.jpg" alt="Snacks Recipes">
+                </div>
+                <div class="category-info">
+                    <h3 class="category-title">Snacks</h3>
+                    <p class="category-description">Quick and healthy snacks to keep you energized</p>
+                </div>
+            </a>
+
+            <a href="./Dessert.html" class="category-box">
+                <div class="category-image">
+                    <img src="./Dessert.jpg" alt="Dessert Recipes">
+                </div>
+                <div class="category-info">
+                    <h3 class="category-title">Desserts</h3>
+                    <p class="category-description">Delicious, guilt-free desserts for every sweet tooth</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+ <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="./Icon.png" alt="GreenBite Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">GreenBite</span>
+                    </div>
+                    <p class="footer-tagline">Your journey to healthy living starts here</p>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="./recipes_page.html">Recipes</a>
+                        <a href="./Calculator_page.html">Calculator</a>
+                        <a href="./Workout_page.html">Workouts</a>
+                        <a href="./Mindfulness_page.html">Mindfulness</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="./Contact_page.html">Contact Us</a>
+                        <a href="#" id="scrollToNewsletter">Newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get healthy tips delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Your email address" 
+                                required 
+                                class="newsletter-input"
+                                id="newsletterEmail"
+                            >
+                            <button type="submit" class="newsletter-btn">Join</button>
+                        </div>
+                    </form>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Email">✉</a>
+                    <a href="#" class="social-icon" aria-label="Contact">📞</a>
+                    <a href="#" class="social-icon" aria-label="Website">🌐</a>
+                </div>
+            </div>
+        </div>
+    </footer>   
+</body>
+</html>

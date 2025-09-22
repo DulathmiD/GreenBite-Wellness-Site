@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunch Recipes - GreenBite</title>
+    <meta name="description" content="Discover healthy lunch recipes for a balanced diet. From protein-packed salads to hearty bowls, enjoy nutritious meals.">
+    <meta name="keywords" content="healthy lunch, midday recipes, salads, grain bowls, nutritious lunch">
+
+    <link rel="icon" type="image/x-icon" href="./Icon.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4ade80">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./recipes_page.css">
+
+    <script src="./script.js"></script>
+    <script src="./recipes.js"></script>
+    <script src="./Lunch.js"></script>
+</head>
+
+<body>
+    <!--Navigation-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./Icon.png" alt="GreenBite Logo" class="logo-img">
+                <span class="logo-text">GreenBite</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./recipes_page.html" class="nav-link">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Calculator_page.html" class="nav-link">Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Workout_page.html" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Mindfulness_page.html" class="nav-link">Mindfulness</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Contact_page.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="categories-main-section">
+    <div class="container">
+
+        <!-- Search Bar -->
+    <div class="search-bar-container">
+        <div class="search-bar">
+            <div class="search-input-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search lunch recipes..." id="lunchSearch">
+            </div>
+            <button class="search-btn" onclick="performSearch()">Search</button>
+            <select id="sortFilter" class="category-select">
+                <option value="quick">Quick & Easy</option>
+                <option value="protein">High Protein</option>
+                <option value="vegan">Vegan</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Lunch Recipes Section -->
+    <section class="categories-main-section">
+        <div class="container">
+            <h2 class="section-title">Lunch Recipe Collection</h2>
+            <div class="category-grid" id="lunchRecipesGrid">
+
+                <!-- Grilled Chicken Quinoa Salad -->
+                <a href="./Grilled_Chicken_Quinoa_Salad.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Grilled_Chicken_Quinoa_Salad.webp" alt="Grilled Chicken Quinoa Salad">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Grilled Chicken Quinoa Salad</h3>
+                        <p class="category-description">Protein-packed quinoa with grilled chicken, veggies, and a light dressing</p>
+                    </div>
+                </a>
+
+                <!-- Mediterranean Chickpea Bowl -->
+                <a href="./Mediterranean_Chickpea_Bowl.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Mediterranean_Chickpea_Bowl.webp" alt="Mediterranean Chickpea Bowl">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Mediterranean Chickpea Bowl</h3>
+                        <p class="category-description">Chickpeas, cucumbers, tomatoes, and feta for a refreshing vegan-friendly lunch</p>
+                    </div>
+                </a>
+
+                <!-- Avocado & Tuna Wrap -->
+                <a href="./Avocado_&_Tuna_Wrap.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Avocado_Tuna_Wrap.jpg" alt="Avocado & Tuna Wrap">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Avocado & Tuna Wrap</h3>
+                        <p class="category-description">Whole-grain wrap filled with tuna, avocado, and leafy greens</p>
+                    </div>
+                </a>
+
+                <!-- Sweet Potato & Black Bean Bowl -->
+                <a href="./Sweet_Potato_&_Black_Bean_Bowl.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Sweet_Potato_Black_Bean_Bowl.webp" alt="Sweet Potato & Black Bean Bowl">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Sweet Potato & Black Bean Bowl</h3>
+                        <p class="category-description">Hearty plant-based bowl with roasted sweet potatoes and black beans</p>
+                    </div>
+                </a>
+
+                <!-- Zucchini Noodles with Pesto -->
+                <a href="./Zucchini_Chicken_Pasta.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Zucchini_Chicken_Pasta.jpg" alt="Zucchini Noodles with Pesto">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Zucchini Noodles with Pesto</h3>
+                        <p class="category-description">Low-carb lunch with spiralized zucchini and homemade basil pesto</p>
+                    </div>
+                </a>
+
+                <!-- Lemon Herb Salmon Bowl -->
+                <a href="./Lemon_Herb_Salmon_Bowl.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Lemon_Herb_Salmon_Bowl.webp" alt="Lemon_Herb_Salmon Bowl">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Lemon Herb Salmon Bowl</h3>
+                        <p class="category-description">Omega-3 rich salmon with brown rice, steamed vegetables, and herbs</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="./Icon.png" alt="GreenBite Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">GreenBite</span>
+                    </div>
+                    <p class="footer-tagline">Your journey to healthy living starts here</p>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="./recipes_page.html">Recipes</a>
+                        <a href="./Calculator_page.html">Calculator</a>
+                        <a href="./Workout_page.html">Workouts</a>
+                        <a href="./Mindfulness_page.html">Mindfulness</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="./Contact_page.html">Contact Us</a>
+                        <a href="#" id="scrollToNewsletter">Newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get healthy tips delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Your email address" 
+                                required 
+                                class="newsletter-input"
+                                id="newsletterEmail"
+                            >
+                            <button type="submit" class="newsletter-btn">Join</button>
+                        </div>
+                    </form>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Email">✉</a>
+                    <a href="#" class="social-icon" aria-label="Contact">📞</a>
+                    <a href="#" class="social-icon" aria-label="Website">🌐</a>
+                </div>
+            </div>
+        </div>
+    </footer> 
+
+
+    
+</body>
+</html>

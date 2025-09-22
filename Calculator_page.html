@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie & Nutrition Calculator - GreenBite</title>
+    <meta name="description" content="Calculate your daily caloric needs, BMR, TDEE, and macronutrient breakdown with GreenBite's nutrition calculator.">
+    <meta name="keywords" content="calorie calculator, BMR, TDEE, macros, nutrition, diet planning, healthy lifestyle">
+    
+    <!--  FAVICON  -->
+    <link rel="icon" type="image/x-icon" href="./Icon.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4ade80">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    
+    <!-- Link CSS files -->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./Calculator_page.css">
+
+      <!-- Link JavaScript files -->
+    <script src="./script.js"></script>
+    <script src="./Calculator_page.js"></script>
+</head>
+<body>
+     <!--Navigation-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./Icon.png" alt="GreenBite Logo" class="logo-img">
+                <span class="logo-text">GreenBite</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./recipes_page.html" class="nav-link">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Calculator_page.html" class="nav-link">Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Workout_page.html" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Mindfulness_page.html" class="nav-link">Mindfulness</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Contact_page.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="lighthouse-fallback" style="display:block; width:0; height:0; overflow:hidden;">
+    <p>Healthy Recipes</p>
+</div>
+
+
+
+<section class="unified-section">
+    <div class="container">
+
+        <div class="header-content">
+            <div class="header-text">
+                <h1 class="page-title">Calorie & <span class="highlight">Nutrition Calculator</span></h1>
+                <p class="page-subtitle">Discover your daily caloric needs and optimal macronutrient breakdown</p>
+            </div>
+            <div class="header-image">
+                <img src="./nutrition.png" alt="Healthy foods with calculator and nutrition facts" class="hero-img">
+            </div>
+        </div>
+
+        <!-- Calculator Form & Results Layout -->
+        <div class="calculator-layout">
+            <div class="calculator-form-container">
+                <div class="form-hero-image">
+                    <img src="./planning.jpeg" alt="Person measuring health metrics for nutrition planning" class="measurement-img">
+                </div>
+
+                <div class="section-header">
+                    <h2>Enter Your Information</h2>
+                    <p>Provide your details to calculate personalized nutrition recommendations</p>
+                </div>
+
+                <form class="calculator-form" id="calculatorForm">
+                    <div class="form-group">
+                        <label for="age" class="form-label">Age (years)</label>
+                        <input type="number" id="age" name="age" class="form-input" placeholder="Enter your age" required min="10" max="120">
+                        <span class="form-error" id="ageError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <fieldset>
+                            <legend class="form-label">Gender</legend>
+                            <div class="radio-group">
+                                <label class="radio-option" for="male">
+                                    <input type="radio" id="male" name="gender" value="male" required>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">Male</span>
+                                </label>
+                                <label class="radio-option" for="female">
+                                    <input type="radio" id="female" name="gender" value="female" required>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-label">Female</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                        <span class="form-error" id="genderError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height" class="form-label">Height (cm)</label>
+                        <input type="number" id="height" name="height" class="form-input" placeholder="Enter your height in cm" required min="50" max="300" step="0.1">
+                        <small class="form-help">Example: 175 cm = 5'9"</small>
+                        <span class="form-error" id="heightError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight" class="form-label">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" class="form-input" placeholder="Enter your weight in kg" required min="20" max="500" step="0.1">
+                        <small class="form-help">Example: 70 kg = 154 lbs</small>
+                        <span class="form-error" id="weightError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity" class="form-label">Activity Level</label>
+                        <select id="activity" name="activity" class="form-select" required>
+                            <option value="">Select your activity level</option>
+                            <option value="1.2">Sedentary - Little or no exercise</option>
+                            <option value="1.375">Lightly Active - Light exercise 1-3 days/week</option>
+                            <option value="1.55">Moderately Active - Moderate exercise 3-5 days/week</option>
+                            <option value="1.725">Very Active - Hard exercise 6-7 days/week</option>
+                            <option value="1.9">Super Active - Very hard exercise/physical job</option>
+                        </select>
+                        <span class="form-error" id="activityError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goal" class="form-label">Goal (Optional)</label>
+                        <select id="goal" name="goal" class="form-select">
+                            <option value="maintain">Maintain Weight</option>
+                            <option value="lose">Lose Weight (0.5 kg/week)</option>
+                            <option value="gain">Gain Weight (0.5 kg/week)</option>
+                        </select>
+                        <small class="form-help">This adjusts your daily calorie target</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary calculate-btn" id="calculateBtn">
+                            <span class="btn-icon">🧮</span> Calculate
+                        </button>
+                        <button type="reset" class="btn btn-secondary" id="resetBtn">
+                            <span class="btn-icon">🔄</span> Reset
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-container" id="resultsContainer">
+                <div class="results-hero-image">
+                    <img src="./happy.jpg" alt="Nutrition analysis charts and healthy meal planning" class="results-img">
+                </div>
+
+                <div class="section-header">
+                    <h2>Your Results</h2>
+                    <p>Based on your personal information and activity level</p>
+                </div>
+
+                <div class="results-placeholder" id="resultsPlaceholder">
+                    <div class="placeholder-icon">📊</div>
+                    <h3>Ready to Calculate!</h3>
+                    <p>Fill out the form and click "Calculate" to see your personalized nutrition recommendations.</p>
+                    <div class="placeholder-features">
+                        <div class="feature-item">✓ BMR Calculation</div>
+                        <div class="feature-item">✓ TDEE Estimation</div>
+                        <div class="feature-item">✓ Macronutrient Breakdown</div>
+                        <div class="feature-item">✓ Goal-Based Recommendations</div>
+                    </div>
+                </div>
+
+                <div class="results-content" id="resultsContent" style="display: none;">
+                    <!-- BMR -->
+                    <div class="result-card bmr-card">
+                        <div class="result-header">
+                            <div class="result-icon">💡</div>
+                            <div class="result-title">
+                                <h3>Basal Metabolic Rate (BMR)</h3>
+                                <p>Calories burned at rest</p>
+                            </div>
+                        </div>
+                        <div class="result-value">
+                            <span class="value-number" id="bmrValue">0</span>
+                            <span class="value-unit">calories/day</span>
+                        </div>
+                        <div class="result-bar">
+                            <div class="progress-bar bmr-progress" id="bmrProgress"></div>
+                        </div>
+                    </div>
+
+                    <!-- TDEE -->
+                    <div class="result-card tdee-card">
+                        <div class="result-header">
+                            <div class="result-icon">🔥</div>
+                            <div class="result-title">
+                                <h3>Total Daily Energy Expenditure (TDEE)</h3>
+                                <p>Total calories needed per day</p>
+                            </div>
+                        </div>
+                        <div class="result-value">
+                            <span class="value-number" id="tdeeValue">0</span>
+                            <span class="value-unit">calories/day</span>
+                        </div>
+                        <div class="result-bar">
+                            <div class="progress-bar tdee-progress" id="tdeeProgress"></div>
+                        </div>
+                    </div>
+
+                    <!-- Goal Adjusted Calories -->
+                    <div class="result-card goal-card">
+                        <div class="result-header">
+                            <div class="result-icon">🎯</div>
+                            <div class="result-title">
+                                <h3>Target Daily Calories</h3>
+                                <p id="goalDescription">Based on your goal</p>
+                            </div>
+                        </div>
+                        <div class="result-value">
+                            <span class="value-number" id="goalValue">0</span>
+                            <span class="value-unit">calories/day</span>
+                        </div>
+                        <div class="result-bar">
+                            <div class="progress-bar goal-progress" id="goalProgress"></div>
+                        </div>
+                    </div>
+
+                    <!-- Macronutrients -->
+                    <div class="macros-section">
+                        <h3 class="macros-title">Macronutrient Breakdown</h3>
+                        <p class="macros-subtitle">Recommended daily intake based on your target calories</p>
+
+                        <div class="macros-grid">
+                            <div class="macro-card carbs-card">
+                                <div class="macro-header">
+                                    <div class="macro-icon">🍞</div>
+                                    <h4>Carbohydrates</h4>
+                                </div>
+                                <div class="macro-percentage">50%</div>
+                                <div class="macro-details">
+                                    <div class="macro-calories"><span id="carbsCalories">0</span> calories</div>
+                                    <div class="macro-grams"><span id="carbsGrams">0</span> grams</div>
+                                </div>
+                                <div class="macro-progress">
+                                    <div class="progress-bar carbs-progress" style="width: 50%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="macro-card protein-card">
+                                <div class="macro-header">
+                                    <div class="macro-icon">🥩</div>
+                                    <h4>Protein</h4>
+                                </div>
+                                <div class="macro-percentage">20%</div>
+                                <div class="macro-details">
+                                    <div class="macro-calories"><span id="proteinCalories">0</span> calories</div>
+                                    <div class="macro-grams"><span id="proteinGrams">0</span> grams</div>
+                                </div>
+                                <div class="macro-progress">
+                                    <div class="progress-bar protein-progress" style="width: 20%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="macro-card fats-card">
+                                <div class="macro-header">
+                                    <div class="macro-icon">🥑</div>
+                                    <h4>Fats</h4>
+                                </div>
+                                <div class="macro-percentage">30%</div>
+                                <div class="macro-details">
+                                    <div class="macro-calories"><span id="fatsCalories">0</span> calories</div>
+                                    <div class="macro-grams"><span id="fatsGrams">0</span> grams</div>
+                                </div>
+                                <div class="macro-progress">
+                                    <div class="progress-bar fats-progress" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Information -->
+        <div class="additional-info">
+            <div class="info-hero-image">
+                <img src="./doc.jpg" alt="Scientific nutrition research and healthy lifestyle education" class="science-img">
+            </div>
+
+            <div class="info-section">
+                <h2>Understanding Your Results</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>🔬 BMR (Basal Metabolic Rate)</h4>
+                        <p>This represents the minimum number of calories your body needs to maintain basic physiological functions like breathing, circulation, and cell production while at rest. We use the Mifflin-St Jeor equation for accuracy.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>⚡ TDEE (Total Daily Energy Expenditure)</h4>
+                        <p>Your BMR multiplied by your activity level factor. This is the total number of calories you burn in a day, including exercise and daily activities. It's your maintenance calorie level.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🎯 Target Calories</h4>
+                        <p>Based on your goal: maintain weight (TDEE), lose weight (TDEE - 500), or gain weight (TDEE + 500). A 500-calorie difference typically results in 0.5 kg (1 lb) weight change per week.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🥗 Macronutrient Balance</h4>
+                        <p>The recommended ratio is 50% carbohydrates, 20% protein, and 30% fats. This balanced approach supports energy, muscle maintenance, and overall health while being sustainable long-term.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="./Icon.png" alt="GreenBite Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">GreenBite</span>
+                    </div>
+                    <p class="footer-tagline">Your journey to healthy living starts here</p>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="./recipes_page.html">Recipes</a>
+                        <a href="./Calculator_page.html">Calculator</a>
+                        <a href="./Workout_page.html">Workouts</a>
+                        <a href="./Mindfulness_page.html">Mindfulness</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="./Contact_page.html">Contact Us</a>
+                        <a href="#" id="scrollToNewsletter">Newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get healthy tips delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Your email address" 
+                                required 
+                                class="newsletter-input"
+                                id="newsletterEmail"
+                            >
+                            <button type="submit" class="newsletter-btn">Join</button>
+                        </div>
+                    </form>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Email">✉</a>
+                    <a href="#" class="social-icon" aria-label="Contact">📞</a>
+                    <a href="#" class="social-icon" aria-label="Website">🌐</a>
+                </div>
+            </div>
+        </div>
+    </footer>     
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindfulness & Meditation - GreenBite</title>
+    <meta name="description" content="Find inner peace with guided breathing exercises, meditation timers, and ambient soundscapes. Track your mindfulness journey.">
+    <meta name="keywords" content="mindfulness, meditation, breathing exercises, ambient sounds, relaxation, stress relief">
+    
+    <!-- ADD FAVICON HERE - Same green leaf icon as other pages -->
+    <link rel="icon" type="image/x-icon" href="./Icon.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4ade80">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <!-- Link CSS files -->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./Mindfulness_page.css">
+
+    <!-- Link JavaScript files -->
+    <script src="./script.js" defer></script>
+    <script src="./Mindfulness_page.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+     <!--Navigation-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./Icon.png" alt="GreenBite Logo" class="logo-img">
+                <span class="logo-text">GreenBite</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./recipes_page.html" class="nav-link">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Calculator_page.html" class="nav-link">Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Workout_page.html" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Mindfulness_page.html" class="nav-link">Mindfulness</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Contact_page.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="lighthouse-fallback" style="display:block; width:0; height:0; overflow:hidden;">
+        <p>Healthy Recipes</p>
+    </div>
+
+
+    <!-- MAIN CONTENT WRAPPER - Everything between header and footer -->
+<section class="main-content-wrapper">
+    
+    <!-- Page Header with Hero Image -->
+    <div class="page-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="page-title">Mindfulness & <span class="highlight">Meditation</span></h1>
+                    <p class="page-subtitle">Find inner peace through guided breathing, meditation, and ambient soundscapes</p>
+                </div>
+                <div class="header-image">
+                    <img src="./People_meditating.jpeg" loading="lazy" alt="Person meditating peacefully in serene natural setting" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mindfulness Section -->
+    <div class="mindfulness-section">
+        <div class="container">
+            <div class="mindfulness-layout">
+                
+                <!-- Guided Breathing Section -->
+                <div class="breathing-container">
+                    <div class="breathing-hero-image">
+                        <img src="./breathing.jpg" loading="lazy"  alt="Person practicing deep breathing exercises" class="breathing-img">
+                    </div>
+                    
+                    <div class="section-header">
+                        <h2>Guided Breathing Exercise</h2>
+                        <p>Follow the rhythm to calm your mind and reduce stress</p>
+                    </div>
+                    
+                    <div class="breathing-exercise">
+                        <div class="breathing-circle-container">
+                            <div class="breathing-circle" id="breathingCircle">
+                                <div class="inner-circle">
+                                    <div class="breathing-text" id="breathingText">Get Ready</div>
+                                    <div class="breathing-count" id="breathingCount"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="breathing-pattern" id="breathingPattern">
+                                <div class="pattern-bar inhale-bar" id="inhaleBar">
+                                    <span>Inhale</span>
+                                    <div class="pattern-progress" id="inhaleProgress"></div>
+                                </div>
+                                <div class="pattern-bar hold-bar" id="holdBar">
+                                    <span>Hold</span>
+                                    <div class="pattern-progress" id="holdProgress"></div>
+                                </div>
+                                <div class="pattern-bar exhale-bar" id="exhaleBar">
+                                    <span>Exhale</span>
+                                    <div class="pattern-progress" id="exhaleProgress"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="breathing-controls">
+                            <button class="breath-btn start-breath" id="startBreathing">Start Breathing</button>
+                            <button class="breath-btn pause-breath" id="pauseBreathing" style="display:none;">
+                                <span class="btn-icon">⏸️</span> Pause
+                            </button>
+                            <button class="breath-btn stop-breath" id="stopBreathing" style="display:none;">
+                                <span class="btn-icon">⏹️</span> Stop
+                            </button>
+                        </div>
+                        
+                        <div class="breathing-settings">
+                            <h4>Breathing Pattern</h4>
+                            <div class="pattern-presets">
+                                <button class="preset-btn active" data-pattern="4-4-4">
+                                    <span class="preset-name">Balanced</span>
+                                    <span class="preset-timing">4-4-4</span>
+                                </button>
+                                <button class="preset-btn" data-pattern="4-7-8">
+                                    <span class="preset-name">Relaxing</span>
+                                    <span class="preset-timing">4-7-8</span>
+                                </button>
+                                <button class="preset-btn" data-pattern="6-2-6">
+                                    <span class="preset-name">Energizing</span>
+                                    <span class="preset-timing">6-2-6</span>
+                                </button>
+                                <button class="preset-btn" data-pattern="custom">
+                                    <span class="preset-name">Custom</span>
+                                    <span class="preset-timing">Set Own</span>
+                                </button>
+                            </div>
+                            
+                            <div class="custom-pattern" id="customPattern" style="display:none;">
+                                <div class="timing-controls">
+                                    <div class="timing-item">
+                                        <label>Inhale (sec)</label>
+                                        <input type="number" id="inhaleTime" value="4" min="2" max="12">
+                                    </div>
+                                    <div class="timing-item">
+                                        <label>Hold (sec)</label>
+                                        <input type="number" id="holdTime" value="4" min="0" max="12">
+                                    </div>
+                                    <div class="timing-item">
+                                        <label>Exhale (sec)</label>
+                                        <input type="number" id="exhaleTime" value="4" min="2" max="12">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="breathing-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" id="currentSession">0</span>
+                                <span class="stat-label">Breaths</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="sessionTime">0:00</span>
+                                <span class="stat-label">Time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Meditation Timer Section -->
+                <div class="meditation-container">
+                    <div class="meditation-hero-image">
+                        <img src="./meditating.webp" loading="lazy" alt="Person in peaceful meditation pose with timer" class="meditation-img">
+                    </div>
+                    
+                    <div class="section-header">
+                        <h2>Meditation Timer</h2>
+                        <p>Set your meditation duration and focus on the present moment</p>
+                    </div>
+                    
+                    <div class="timer-display">
+                        <div class="timer-circle-container">
+                            <svg class="timer-svg" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="90" class="timer-track"></circle>
+                                <circle cx="100" cy="100" r="90" class="timer-progress" id="meditationProgress"></circle>
+                            </svg>
+                            <div class="timer-content">
+                                <div class="timer-time" id="meditationTime">10:00</div>
+                                <div class="timer-phase" id="meditationPhase">Ready to begin</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timer-presets">
+                        <button class="time-preset active" data-time="600">10 min</button>
+                        <button class="time-preset" data-time="900">15 min</button>
+                        <button class="time-preset" data-time="1200">20 min</button>
+                        <button class="time-preset" data-time="1800">30 min</button>
+                        <button class="time-preset" data-time="custom">Custom</button>
+                    </div>
+                    
+                    <div class="custom-time" id="customTime" style="display:none;">
+                        <input type="number" id="customMinutes" value="10" min="1" max="120">
+                        <label>minutes</label>
+                    </div>
+                    
+                    <div class="timer-controls">
+                        <button class="timer-btn start-timer" id="startMeditation">Start Meditation</button>
+                        <button class="timer-btn pause-timer" id="pauseMeditation" style="display:none;">
+                            <span class="btn-icon">⏸️</span> Pause
+                        </button>
+                        <button class="timer-btn stop-timer" id="stopMeditation" style="display:none;">
+                            <span class="btn-icon">⏹️</span> Stop
+                        </button>
+                    </div>
+                    
+                    <div class="meditation-types">
+                        <h4>Meditation Focus</h4>
+                        <div class="type-boxes">
+                            <div class="type-box active" data-type="mindfulness">
+                                <span class="type-icon">🎯</span> Mindfulness
+                            </div>
+                            <div class="type-box" data-type="breathing">
+                                <span class="type-icon">🌬️</span> Breathing
+                            </div>
+                            <div class="type-box" data-type="body-scan">
+                                <span class="type-icon">👤</span> Body Scan
+                            </div>
+                            <div class="type-box" data-type="loving-kindness">
+                                <span class="type-icon">💚</span> Loving Kindness
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ambient Sounds Section -->
+            <div class="ambient-sounds-section">
+                <div class="sounds-hero-image">
+                    <img src="./rainforest.jpeg"  loading="lazy" alt="Peaceful nature scene with forests, water, and wildlife" class="sounds-img">
+                </div>
+                
+                <div class="section-header">
+                    <h2>Ambient Soundscapes</h2>
+                    <p>Choose calming sounds to enhance your meditation experience</p>
+                </div>
+                
+                <div class="sound-controls">
+                    <div class="master-volume">
+                        <label>Master Volume</label>
+                        <input type="range" id="masterVolume" min="0" max="100" value="50" class="volume-slider">
+                        <span id="volumeDisplay">50%</span>
+                    </div>
+                </div>
+                
+                <div class="sounds-grid">
+                    <!-- All sound cards -->
+                    <div class="sound-card" data-sound="rain">
+                        <div class="sound-icon">🌧️</div>
+                        <h4>Rain</h4>
+                        <div class="sound-controls">
+                            <button class="sound-toggle" id="rainToggle">Play</button>
+                            <input type="range" class="sound-volume" id="rainVolume" min="0" max="100" value="70">
+                        </div>
+                        <audio loop preload="metadata" id="rainAudio">
+                            <source src="./Rain.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                    <div class="sound-card" data-sound="ocean">
+                        <div class="sound-icon">🌊</div>
+                        <h4>Ocean Waves</h4>
+                        <div class="sound-controls">
+                            <button class="sound-toggle" id="oceanToggle">Play</button>
+                            <input type="range" class="sound-volume" id="oceanVolume" min="0" max="100" value="70">
+                        </div>
+                        <audio loop preload="metadata" id="oceanAudio">
+                            <source src="./Ocean_Waves.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                    <div class="sound-card" data-sound="forest">
+                        <div class="sound-icon">🌲</div>
+                        <h4>Forest Birds</h4>
+                        <div class="sound-controls">
+                            <button class="sound-toggle" id="forestToggle">Play</button>
+                            <input type="range" class="sound-volume" id="forestVolume" min="0" max="100" value="70">
+                        </div>
+                        <audio loop preload="metadata" id="forestAudio">
+                            <source src="./Forest_Birds.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                    <div class="sound-card" data-sound="fire">
+                        <div class="sound-icon">🔥</div>
+                        <h4>Crackling Fire</h4>
+                        <div class="sound-controls">
+                            <button class="sound-toggle" id="fireToggle">Play</button>
+                            <input type="range" class="sound-volume" id="fireVolume" min="0" max="100" value="70">
+                        </div>
+                        <audio loop preload="metadata" id="fireAudio">
+                            <source src="./Crackling_Fire.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                    <div class="sound-card" data-sound="wind">
+                        <div class="sound-icon">💨</div>
+                        <h4>Gentle Wind</h4>
+                        <div class="sound-controls">
+                            <button class="sound-toggle" id="windToggle">Play</button>
+                            <input type="range" class="sound-volume" id="windVolume" min="0" max="100" value="70">
+                        </div>
+                        <audio loop preload="metadata" id="windAudio">
+                            <source src="./Gentle_Breeze.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                    <div class="sound-card" data-sound="bells">
+                        <div class="sound-icon">🔔</div>
+                        <h4>Singing Bowls</h4>
+                        <div class="sound-controls">
+                            <button class="sound-toggle" id="bellsToggle">Play</button>
+                            <input type="range" class="sound-volume" id="bellsVolume" min="0" max="100" value="70">
+                        </div>
+                        <audio loop preload="metadata" id="bellsAudio">
+                            <source src="./Meditation_Bowls.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+                
+                <div class="sound-mixer">
+                    <h4>Sound Mixer</h4>
+                    <div class="mixer-controls">
+                        <button class="mixer-btn" id="playAllSounds">Play All</button>
+                        <button class="mixer-btn" id="stopAllSounds">Stop All</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Session Tracking -->
+            <div class="session-tracking">
+                <div class="section-header">
+                    <h2>Your Mindfulness Journey</h2>
+                    <p>Track your progress and build a consistent practice</p>
+                </div>
+                
+                <div class="tracking-stats">
+                    <div class="track-card">
+                        <div class="track-icon">📊</div>
+                        <h3>Total Sessions</h3>
+                        <div class="track-number" id="totalSessions">0</div>
+                        <p>Completed sessions</p>
+                    </div>
+                    <div class="track-card">
+                        <div class="track-icon">⏰</div>
+                        <h3>Total Time</h3>
+                        <div class="track-number" id="totalMeditationTime">0 min</div>
+                        <p>Time in meditation</p>
+                    </div>
+                    <div class="track-card">
+                        <div class="track-icon">🔥</div>
+                        <h3>Current Streak</h3>
+                        <div class="track-number" id="currentStreak">0</div>
+                        <p>Days in a row</p>
+                    </div>
+                    <div class="track-card">
+                        <div class="track-icon">🎯</div>
+                        <h3>Favorite Practice</h3>
+                        <div class="track-text" id="favoritePractice">-</div>
+                        <p>Most used type</p>
+                    </div>
+                </div>
+                
+                <div class="progress-calendar" id="progressCalendar">
+                    <h4>Practice Calendar</h4>
+                    <div class="calendar-grid" id="calendarGrid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Permission Banner -->
+    <div class="notification-banner" id="notificationBanner" style="display:none;">
+        <div class="banner-content">
+            <span>Enable notifications for meditation reminders?</span>
+            <div class="banner-actions">
+                <button class="banner-btn allow" id="allowNotifications">Allow</button>
+                <button class="banner-btn deny" id="denyNotifications">Not now</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="./Icon.png" alt="GreenBite Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">GreenBite</span>
+                    </div>
+                    <p class="footer-tagline">Your journey to healthy living starts here</p>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="./recipes_page.html">Recipes</a>
+                        <a href="./Calculator_page.html">Calculator</a>
+                        <a href="./Workout_page.html">Workouts</a>
+                        <a href="./Mindfulness_page.html">Mindfulness</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="./Contact_page.html">Contact Us</a>
+                        <a href="#" id="scrollToNewsletter">Newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get healthy tips delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Your email address" 
+                                required 
+                                class="newsletter-input"
+                                id="newsletterEmail"
+                            >
+                            <button type="submit" class="newsletter-btn">Join</button>
+                        </div>
+                    </form>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Email">✉</a>
+                    <a href="#" class="social-icon" aria-label="Contact">📞</a>
+                    <a href="#" class="social-icon" aria-label="Website">🌐</a>
+                </div>
+            </div>
+        </div>
+    </footer>  
+
+</body>
+</html>

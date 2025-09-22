@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakfast Recipes - GreenBite</title>
+    <meta name="description" content="Start your day with nutritious breakfast recipes. From smoothie bowls to overnight oats, discover healthy breakfast ideas.">
+    <meta name="keywords" content="healthy breakfast, morning recipes, smoothie bowls, overnight oats, nutritious breakfast">
+    
+    <link rel="icon" type="image/x-icon" href="./Icon.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4ade80">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./recipes_page.css">
+
+
+    <script src="./script.js"></script>
+    <script src="./recipes.js"></script>
+    <script src="./Breakfast.js"></script>
+</head>
+
+<body>
+   <!--Navigation-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./Icon.png" alt="GreenBite Logo" class="logo-img">
+                <span class="logo-text">GreenBite</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./recipes_page.html" class="nav-link">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Calculator_page.html" class="nav-link">Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Workout_page.html" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Mindfulness_page.html" class="nav-link">Mindfulness</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Contact_page.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="categories-main-section">
+        <div class="container">
+
+        <!-- Search Bar -->
+        <div class="search-bar-container">
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search lunch recipes..." id="lunchSearch">
+                </div>
+                <button class="search-btn" onclick="performSearch()">Search</button>
+                <select id="sortFilter" class="category-select">
+                    <option value="quick">Quick & Easy</option>
+                    <option value="protein">High Protein</option>
+                    <option value="vegan">Vegan</option>
+                </select>
+            </div>
+        </div>
+  
+
+
+    <!-- Breakfast Recipes Section -->
+    <section class="categories-main-section">
+        <div class="container">
+            <h2 class="section-title">Breakfast Recipe Collection</h2>
+            <div class="category-grid" id="breakfastRecipesGrid">
+            
+                <!-- Green Goddess Smoothie Bowl -->
+                <a href="./Green_Smoothie_Bowl_Recipe.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Green_Smoothie_Bowl.jpg" alt="Green Goddess Smoothie Bowl">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Green Goddess Smoothie Bowl</h3>
+                        <p class="category-description">Nutrient-packed breakfast bowl with spinach and tropical fruits</p>
+                    </div>
+                </a>
+
+                <!-- Overnight Oats with Berries -->
+                <a href="./Overnight_Oats_with_Berries.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Oats.jpg" alt="Overnight Oats with Berries">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Overnight Oats with Berries</h3>
+                        <p class="category-description">Make-ahead breakfast with oats, yogurt, and fresh berries</p>
+                    </div>
+                </a>
+
+                <!-- Avocado Toast Deluxe -->
+                <a href="./Avocado_Toast_Deluxe.Html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Avocado_Toast.jpeg" alt="Avocado Toast Deluxe">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Avocado Toast Deluxe</h3>
+                        <p class="category-description">Creamy avocado on whole grain toast with healthy toppings</p>
+                    </div>
+                </a>
+
+                <!-- Protein Pancakes -->
+                <a href="./Protein_pancake.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Protein_Pancakes.jpg" alt="Protein Pancakes">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Protein Pancakes</h3>
+                        <p class="category-description">Fluffy pancakes packed with protein for sustained energy</p>
+                    </div>
+                </a>
+
+                <!-- Chia Seed Pudding -->
+                <a href="./Chia_Seed_Pudding.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./chia_pudding_dessert.jpg" alt="Chia Seed Pudding">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Chia Seed Pudding</h3>
+                        <p class="category-description">Creamy pudding loaded with omega-3s and fiber</p>
+                    </div>
+                </a>
+
+                <!-- Breakfast Quinoa Bowl -->
+                <a href="./Breakfast_quinoa_bowl.html" class="category-box">
+                    <div class="category-image">
+                        <img src="./Quinoa_Bowl.jpg" alt="Breakfast Quinoa Bowl">
+                    </div>
+                    <div class="category-info">
+                        <h3 class="category-title">Breakfast Quinoa Bowl</h3>
+                        <p class="category-description">Protein-rich quinoa bowl with fresh fruits and nuts</p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    </div>
+</section>
+
+<!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="./Icon.png" alt="GreenBite Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">GreenBite</span>
+                    </div>
+                    <p class="footer-tagline">Your journey to healthy living starts here</p>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="./recipes_page.html">Recipes</a>
+                        <a href="./Calculator_page.html">Calculator</a>
+                        <a href="./Workout_page.html">Workouts</a>
+                        <a href="./Mindfulness_page.html">Mindfulness</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="./Contact_page.html">Contact Us</a>
+                        <a href="#" id="scrollToNewsletter">Newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get healthy tips delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Your email address" 
+                                required 
+                                class="newsletter-input"
+                                id="newsletterEmail"
+                            >
+                            <button type="submit" class="newsletter-btn">Join</button>
+                        </div>
+                    </form>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Email">✉</a>
+                    <a href="#" class="social-icon" aria-label="Contact">📞</a>
+                    <a href="#" class="social-icon" aria-label="Website">🌐</a>
+                </div>
+            </div>
+        </div>
+    </footer>    
+</body>
+</html>

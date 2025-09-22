@@ -1,0 +1,1312 @@
+/*Mindfulness Page styling*/
+
+body, .main-content-wrapper {
+    background: linear-gradient(135deg, var(--white) 0%, var(--mint-green) 100%);
+
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.page-header {
+    padding: 330px 0 4rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(34, 197, 94, 0.1) 50%, transparent 70%);
+    animation: float 8s ease-in-out infinite;
+}
+
+
+
+.header-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.header-text {
+    text-align: left;
+    margin-top: -140px; 
+
+
+}
+
+.header-image {
+    display: flex;
+    justify-content: center; 
+    align-items: center;     
+}
+
+.hero-img {
+    display: block;
+    max-width: 500px;
+    height: auto;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+    transition: var(--transition);
+    margin-top: -100px; 
+
+
+}
+
+
+
+.hero-img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(34, 197, 94, 0.3);
+}
+
+.page-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.page-subtitle {
+    font-size: 1.25rem;
+    color: var(--gray);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* Main Layout */
+.mindfulness-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, var(--white) 0%, var(--mint-green) 100%);
+
+
+}
+
+.mindfulness-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    align-items: start;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    font-size: 1.75rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: var(--gray);
+    font-size: 1rem;
+}
+
+/* Breathing Exercise */
+.breathing-container {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--mint-green);
+}
+
+.breathing-hero-image {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.breathing-img {
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.breathing-img:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.breathing-circle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.breathing-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 4s ease-in-out;
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+}
+
+.breathing-circle.inhale {
+    transform: scale(1.3);
+    box-shadow: 0 0 50px rgba(34, 197, 94, 0.6);
+}
+
+.breathing-circle.exhale {
+    transform: scale(0.8);
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+.inner-circle {
+    width: 140px;
+    height: 140px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.breathing-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.breathing-count {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-green);
+}
+
+/* Breathing Pattern */
+.breathing-pattern {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.pattern-bar {
+    flex: 1;
+    height: 40px;
+    background: var(--light-gray);
+    border-radius: 8px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    overflow: hidden;
+}
+
+.pattern-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    border-radius: 8px;
+    transition: width linear;
+}
+
+.inhale-bar .pattern-progress {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.hold-bar .pattern-progress {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.exhale-bar .pattern-progress {
+    background: linear-gradient(90deg, var(--primary-green), var(--light-green));
+}
+
+.pattern-bar span {
+    position: relative;
+    z-index: 2;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* Breathing Controls */
+.breathing-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.breath-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.start-breath {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+.start-breath:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+.pause-breath {
+    background: #f59e0b;
+    color: var(--white);
+}
+
+.pause-breath:hover {
+    background: #d97706;
+}
+
+.stop-breath {
+    background: #ef4444;
+    color: var(--white);
+}
+
+.stop-breath:hover {
+    background: #dc2626;
+}
+
+/* Breathing Settings */
+.breathing-settings {
+    margin-bottom: 2rem;
+}
+
+.breathing-settings h4 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.pattern-presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.preset-btn {
+    padding: 1rem;
+    background: var(--light-gray);
+    border: 2px solid var(--mint-green);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.preset-btn:hover,
+.preset-btn.active {
+    background: var(--primary-green);
+    color: var(--white);
+    border-color: var(--primary-green);
+}
+
+.preset-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.preset-timing {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.custom-pattern {
+    background: var(--light-gray);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+
+.timing-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.timing-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.timing-item label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.timing-item input {
+    width: 60px;
+    padding: 0.5rem;
+    border: 1px solid var(--mint-green);
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Breathing Stats */
+.breathing-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem;
+    background: var(--light-gray);
+    border-radius: 8px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-green);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+/* Meditation Timer */
+.meditation-container {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding:3.7rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--mint-green);
+    
+}
+
+.meditation-hero-image {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.meditation-img {
+    width: 100%;
+    max-width: 350px;
+    height: 200px;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.meditation-img:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.timer-display {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.timer-circle-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-track {
+    fill: none;
+    stroke: var(--mint-green);
+    stroke-width: 8;
+}
+
+.timer-progress {
+    fill: none;
+    stroke: var(--primary-green);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 565;
+    stroke-dashoffset: 565;
+    transition: stroke-dashoffset 1s linear;
+}
+
+.timer-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.timer-time {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.timer-phase {
+    font-size: 1rem;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+.timer-presets {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.time-preset {
+    padding: 0.75rem 1.25rem;
+    background: var(--light-gray);
+    border: 2px solid var(--mint-green);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    color: var(--text-dark);
+}
+
+.time-preset:hover,
+.time-preset.active {
+    background: var(--primary-green);
+    color: var(--white);
+    border-color: var(--primary-green);
+}
+
+.custom-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: var(--light-gray);
+    border-radius: 8px;
+}
+
+.custom-time input {
+    width: 80px;
+    padding: 0.5rem;
+    border: 1px solid var(--mint-green);
+    border-radius: 4px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.timer-btn {
+    display: flex;
+    align-items: center;
+    gap: 10rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.start-timer {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+.start-timer:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+.pause-timer {
+    background: #f59e0b;
+    color: var(--white);
+}
+
+.pause-timer:hover {
+    background: #d97706;
+}
+
+.stop-timer {
+    background: #ef4444;
+    color: var(--white);
+}
+
+.stop-timer:hover {
+    background: #dc2626;
+}
+
+/* Meditation Types */
+
+.meditation-types h4 {
+    color: var(--text-dark);
+    margin-bottom:0%;
+    text-align: center;
+    padding:1rem;
+}
+
+.type-boxes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 2rem; 
+}
+
+
+
+.type-box {
+    background-color: #ffffff; 
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    cursor: default; 
+    user-select: none;
+    text-align: center;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+
+.type-box.active {
+    background-color: #ffffff; 
+    font-weight: bold;
+}
+
+
+
+.type-btn {
+    padding: 1rem;
+    background: var(--light-gray);
+    border: 2px solid var(--mint-green);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.type-btn:hover,
+.type-btn.active {
+    background: var(--primary-green);
+    color: var(--white);
+    border-color: var(--primary-green);
+}
+
+.type-icon {
+    font-size: 1.5rem;
+}
+
+/* Ambient Sounds  */
+.ambient-sounds-section {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--mint-green);
+    margin-bottom: 3rem;
+}
+
+.sounds-hero-image {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.sounds-img {
+    width: 100%;
+    max-width: 600px;
+    height: 250px;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.sounds-img:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.sound-controls {
+    margin-bottom: 2rem;
+}
+
+.master-volume {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--light-gray);
+    border-radius: 8px;
+}
+
+.master-volume label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.volume-slider {
+    width: 150px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--mint-green);
+    outline: none;
+    cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-green);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-green);
+    cursor: pointer;
+    border: none;
+    box-shadow: var(--shadow);
+}
+
+#volumeDisplay {
+    font-weight: 600;
+    color: var(--primary-green);
+    min-width: 40px;
+}
+
+.sounds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.sound-card {
+    background: var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    text-align: center;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.sound-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.sound-card.playing {
+    border-color: var(--primary-green);
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.sound-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.sound-card h4 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.sound-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.sound-toggle {
+    padding: 0.5rem 1.25rem;
+    background: var(--primary-green);
+    color: var(--white);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    min-width: 80px;
+}
+
+.sound-toggle:hover {
+    background: var(--dark-green);
+    transform: translateY(-1px);
+}
+
+.sound-toggle.playing {
+    background: #ef4444;
+}
+
+.sound-volume {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--mint-green);
+    outline: none;
+    cursor: pointer;
+}
+
+.sound-volume::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-green);
+    cursor: pointer;
+}
+
+.sound-volume::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-green);
+    cursor: pointer;
+    border: none;
+}
+
+/* Sound Mixer */
+.sound-mixer {
+    padding: 1.5rem;
+    background: var(--light-gray);
+    border-radius: 8px;
+}
+
+.sound-mixer h4 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.mixer-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mixer-btn {
+    padding: 0.5rem 1rem;
+    background: var(--white);
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.mixer-btn:hover {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+/* Session Tracking with Images */
+.session-tracking {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--mint-green);
+}
+
+.tracking-hero-image {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.journey-img {
+    width: 100%;
+    max-width: 500px;
+    height: 200px;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.journey-img:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.tracking-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.track-card {
+    background: var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.track-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+.track-icon {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.track-card h3 {
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.track-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-green);
+    margin-bottom: 0.5rem;
+}
+
+.track-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-green);
+    margin-bottom: 0.5rem;
+}
+
+.track-card p {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+/* Progress Calendar */
+.progress-calendar {
+    text-align: center;
+}
+
+.progress-calendar h4 {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.calendar-day {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.calendar-day:hover {
+    background: var(--mint-green);
+}
+
+.calendar-day.completed {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+.calendar-day.today {
+    border: 2px solid var(--primary-green);
+}
+
+/* Notification Banner */
+.notification-banner {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 1rem;
+    z-index: 999;
+    transform: translateY(-100%);
+    transition: var(--transition);
+}
+
+.notification-banner.show {
+    transform: translateY(0);
+}
+
+.banner-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.banner-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.banner-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.banner-btn.allow {
+    background: var(--white);
+    color: var(--primary-green);
+}
+
+.banner-btn.allow:hover {
+    background: var(--light-gray);
+}
+
+.banner-btn.deny {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--white);
+}
+
+.banner-btn.deny:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+    
+    .header-text {
+        text-align: center;
+    }
+
+    .mindfulness-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .breathing-container,
+    .meditation-container,
+    .ambient-sounds-section,
+    .session-tracking {
+        padding: 1.5rem;
+    }
+
+    .breathing-circle {
+        width: 160px;
+        height: 160px;
+    }
+
+    .inner-circle {
+        width: 110px;
+        height: 110px;
+    }
+
+    .timer-circle-container {
+        width: 160px;
+        height: 160px;
+    }
+
+    .timer-time {
+        font-size: 2rem;
+    }
+
+    .pattern-presets,
+    .type-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .sounds-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    .tracking-stats {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .breathing-controls,
+    .timer-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+    }
+
+    .banner-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hero-img, .breathing-img, .meditation-img, .sounds-img, .journey-img {
+        max-width: 100%;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .breathing-circle {
+        width: 140px;
+        height: 140px;
+    }
+
+    .inner-circle {
+        width: 100px;
+        height: 100px;
+    }
+
+    .breathing-text {
+        font-size: 1rem;
+    }
+
+    .breathing-count {
+        font-size: 1.5rem;
+    }
+
+    .timer-circle-container {
+        width: 140px;
+        height: 140px;
+    }
+
+    .timer-time {
+        font-size: 1.5rem;
+    }
+
+    .timer-presets {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+
+    .time-preset {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .sounds-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mixer-controls {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .footer,
+    .breathing-controls,
+    .timer-controls,
+    .sound-controls,
+    .notification-banner {
+        display: none;
+    }
+
+    .mindfulness-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header {
+        padding: 2rem 0;
+        background: white;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .breathing-circle,
+    .pattern-progress,
+    .timer-progress,
+    .hero-img,
+    .breathing-img,
+    .meditation-img,
+    .sounds-img,
+    .journey-img {
+        transition: none;
+        animation: none;
+    }
+}
+
+
+@media (prefers-contrast:more) {
+    .sound-card,
+    .track-card,
+    .preset-btn,
+    .type-btn {
+        border: 2px solid var(--text-dark);
+    }
+}
+
+.preset-btn:focus,
+.type-btn:focus,
+.sound-toggle:focus,
+.timer-btn:focus,
+.breath-btn:focus {
+    outline: 3px solid var(--primary-green);
+    outline-offset: 2px;
+}
+
+
+
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        width: 100%;
+        text-align: center;
+        transition: var(--transition);
+        box-shadow: var(--shadow-lg);
+        padding: 2rem 0;
+        gap: 1rem;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 4px;
+    }
+
+    .bar {
+        width: 25px;
+        height: 3px;
+        background-color: var(--primary-green);
+        transition: var(--transition);
+        border-radius: 2px;
+    }
+
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+   
+}
+
+
+
+

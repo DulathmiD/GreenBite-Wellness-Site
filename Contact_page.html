@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Feedback - GreenBite</title>
+    <meta name="description" content="Get in touch with GreenBite. Send feedback, ask questions, or find our location. We're here to support your healthy lifestyle journey.">
+    <meta name="keywords" content="contact, feedback, support, help, location, customer service, healthy lifestyle">
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/x-icon" href="./Icon.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4ade80">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./Contact_page.css">
+    <script src="./script.js" defer></script>
+    <script src="./Contact_page.js" defer></script>
+
+
+   
+
+</head>
+<body>
+    <!--Navigation-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./Icon.png" alt="GreenBite Logo" class="logo-img">
+                <span class="logo-text">GreenBite</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./recipes_page.html" class="nav-link">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Calculator_page.html" class="nav-link">Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Workout_page.html" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Mindfulness_page.html" class="nav-link">Mindfulness</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Contact_page.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+<main class="contact-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="page-title">Contact & <span class="highlight">Feedback</span></h1>
+            <p class="page-subtitle">We'd love to hear from you! Get in touch with questions, feedback, or suggestions</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="contact-section">
+        <div class="container">
+            <div class="contact-layout">
+
+                <!-- Feedback Form Section -->
+                <div class="feedback-form-container">
+                    <div class="section-header">
+                        <h2>Send us your feedback</h2>
+                        <p>Your thoughts help us improve our services and support your wellness journey</p>
+                    </div>
+                    
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" id="firstName" name="firstName" class="form-input" placeholder="Enter your first name" required minlength="2" maxlength="50">
+                                <span class="form-error" id="firstNameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" class="form-input" placeholder="Enter your last name" required minlength="2" maxlength="50">
+                                <span class="form-error" id="lastNameError"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required>
+                            <span class="form-error" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter your phone number (optional)">
+                            <span class="form-error" id="phoneError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <select id="subject" name="subject" class="form-select" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="feedback">Website Feedback</option>
+                                <option value="recipes">Recipe Questions</option>
+                                <option value="nutrition">Nutrition Calculator</option>
+                                <option value="workouts">Workout Plans</option>
+                                <option value="mindfulness">Mindfulness & Meditation</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="partnership">Partnership Opportunities</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="form-error" id="subjectError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <div class="message-input-container">
+                                <textarea id="message" name="message" class="form-textarea" placeholder="Tell us what's on your mind..." required minlength="10" maxlength="1000" rows="6"></textarea>
+                            </div>
+                            <span class="form-error" id="messageError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="attachment" class="form-label"><span class="label-icon">📎</span>Attachment (optional)</label>
+                            <div class="file-input-container">
+                                <input type="file" id="attachment" name="attachment" class="file-input" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" multiple>
+                                <label for="attachment" class="file-input-label">
+                                    <span class="file-icon">📁</span>
+                                    Choose files or drag them here
+                                </label>
+                                <div class="file-list" id="fileList"></div>
+                            </div>
+                            <small class="file-help">Supported formats: JPG, PNG, PDF, DOC, DOCX (Max 5MB per file)</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="newsletter" name="newsletter" class="checkbox-input">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">Subscribe to our newsletter for health tips and updates</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="privacy" name="privacy" class="checkbox-input" required>
+                                <span class="checkmark"></span>
+                                <span class="checkbox-label">I agree to the <a href="#privacy-policy" class="privacy-link">Privacy Policy</a> *</span>
+                            </label>
+                            <span class="form-error" id="privacyError"></span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">Submit</button>
+                            <button type="reset" class="btn btn-secondary" id="resetBtn">Clear Form</button>
+                        </div>
+                    </form>
+
+                    <!-- Form Status Messages -->
+                    <div class="form-status" id="formStatus">
+                        <div class="status-message success" id="successMessage" style="display:none;">
+                            <div class="status-icon">✅</div>
+                            <div class="status-content">
+                                <h4>Message sent successfully!</h4>
+                                <p>Thank you for your feedback. We'll get back to you within 24-48 hours.</p>
+                            </div>
+                        </div>
+                        <div class="status-message error" id="errorMessage" style="display:none;">
+                            <div class="status-icon">❌</div>
+                            <div class="status-content">
+                                <h4>Something went wrong</h4>
+                                <p>Please check your information and try again, or contact us directly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="contact-info-container">
+                    <div class="section-header">
+                        <h2>Get in touch</h2>
+                        <p>Visit us, call us, or connect with us online</p>
+                    </div>
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-icon">📍</div>
+                            <h4>Visit Our Office</h4>
+                            <p>875/3 William Gopallawa Mawatha<br>Kandy</p>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">📞</div>
+                            <h4>Call Us</h4>
+                            <p>Main: <a href="tel:+94-00000000">+94-00000000</a></p>
+                            <p class="contact-hours">
+                                <strong>Hours:</strong><br>
+                                Mon-Fri: 9:00 AM - 6:00 PM<br>
+                                Sat: 10:00 AM - 4:00 PM<br>
+                                Sun: Closed
+                            </p>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">📩</div>
+                            <h4>Email Us</h4>
+                            <p>General: <a href="mailto:greenbite@gmail.com">greenbite@gmail.com</a></p>
+                        </div>
+
+                        <div class="contact-card">
+                            <div class="contact-icon">🌐</div>
+                            <h4>Follow Us</h4>
+                            <div class="social-links">
+                                <a href="#" class="social-btn">
+                                    <span class="social-icon"><img src="./fb.jpg" alt="Facebook"></span>
+                                    Facebook
+                                </a>
+                                <a href="#" class="social-btn">
+                                    <span class="social-icon"><img src="./Instagram.jpg" alt="Instagram"></span>
+                                    Instagram
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div> <!-- end .contact-layout -->
+        </div> <!-- end .container -->
+    </div> <!-- end .contact-section -->
+
+    <!-- Map Section -->
+    <div class="map-section">
+      <div class="section-header">
+        <h2>Find Us</h2>
+        <p>Located in the heart of the Wellness District</p>
+      </div>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126743.58447265154!2d80.5533746!3d7.290087!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMTcnMjQuMyJOIDgwwrAzNyc1OC45IkU!5e0!3m2!1sen!2slk!4v1234567890123"
+          style="border:0; width:100%; height:400px;" 
+          allowfullscreen 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+</main>
+
+ <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="./Icon.png" alt="GreenBite Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">GreenBite</span>
+                    </div>
+                    <p class="footer-tagline">Your journey to healthy living starts here</p>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="./recipes_page.html">Recipes</a>
+                        <a href="./Calculator_page.html">Calculator</a>
+                        <a href="./Workout_page.html">Workouts</a>
+                        <a href="./Mindfulness_page.html">Mindfulness</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="./Contact_page.html">Contact Us</a>
+                        <a href="#" id="scrollToNewsletter">Newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get healthy tips delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Your email address" 
+                                required 
+                                class="newsletter-input"
+                                id="newsletterEmail"
+                            >
+                            <button type="submit" class="newsletter-btn">Join</button>
+                        </div>
+                    </form>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Email">✉</a>
+                    <a href="#" class="social-icon" aria-label="Contact">📞</a>
+                    <a href="#" class="social-icon" aria-label="Website">🌐</a>
+                </div>
+            </div>
+        </div>
+    </footer>     
+
+</body>
+</html>

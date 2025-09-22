@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicken Stir Fry - GreenBite</title>
+<meta name="description" content="Lean chicken with bell peppers, broccoli, and a light soy glaze. Quick, high-protein dinner.">
+<meta name="keywords" content="chicken stir fry, dinner recipe, lean protein, quick dinner">
+
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="./Icon.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#4ade80">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./All_Recipe_Card.css">
+<script src="./script.js"></script>
+<script src="./recipes.js"></script>
+</head>
+
+<body>
+<!--Navigation-->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="./Icon.png" alt="GreenBite Logo" class="logo-img">
+                <span class="logo-text">GreenBite</span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./recipes_page.html" class="nav-link">Recipes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Calculator_page.html" class="nav-link">Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Workout_page.html" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Mindfulness_page.html" class="nav-link">Mindfulness</a>
+                </li>
+                <li class="nav-item">
+                    <a href="./Contact_page.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            
+            <!-- Mobile Hamburger -->
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Recipe Header -->
+    <section class="recipe-header">
+        <div class="container">
+            <div class="recipe-header-content">
+                <div class="recipe-image-section">
+                    <img src="./Chicken_Stir_Fry.jpg" alt="Chicken Stir Fry" class="recipe-main-image">
+                </div>
+                <div class="recipe-info-section">
+                    <h1 class="recipe-title">Chicken Stir Fry</h1>
+                    <p class="recipe-description">Lean chicken with bell peppers, broccoli, and a light soy glaze. Quick and healthy dinner option.</p>
+                    <div class="recipe-meta-info">
+                        <div class="meta-item">⏱️ Prep Time: 20 mins</div>
+                        <div class="meta-item">👥 Serves: 2 people</div>
+                        <div class="meta-item">🔥 Calories: 380 kcal</div>
+                        <div class="meta-item">⭐ Rating: 4.6/5</div>
+                    </div>
+                    <div class="recipe-tags-box">
+                        <span class="tag">High Protein</span>
+                        <span class="tag">Gluten-Free</span>
+                        <span class="tag">Low Fat</span>
+                        <span class="tag">Quick & Easy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Content -->
+    <section class="recipe-content">
+        <div class="container">
+            <div class="recipe-content-grid">
+                <div class="ingredients-section">
+                    <h2 class="section-title">Ingredients</h2>
+                    <ul class="ingredients-list">
+                        <li>200g chicken breast, sliced</li>
+                        <li>1 cup broccoli florets</li>
+                        <li>1 red bell pepper, sliced</li>
+                        <li>1 tablespoon soy sauce</li>
+                        <li>1 teaspoon sesame oil</li>
+                        <li>1 clove garlic, minced</li>
+                        <li>Salt and pepper to taste</li>
+                    </ul>
+                </div>
+                <div class="instructions-section">
+                    <h2 class="section-title">Instructions</h2>
+                    <ol class="instructions-list">
+                        <li>Heat sesame oil in a pan over medium-high heat.</li>
+                        <li>Add garlic and stir-fry until fragrant.</li>
+                        <li>Add chicken and cook until browned and cooked through.</li>
+                        <li>Add vegetables and soy sauce, stir-fry 5 mins until tender-crisp.</li>
+                        <li>Serve hot with steamed rice or quinoa.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="nutrition-section">
+                <h2 class="section-title">Nutrition Information</h2>
+                <table class="nutrition-table">
+                    <thead><tr><th>Nutrient</th><th>Amount</th><th>% Daily Value</th></tr></thead>
+                    <tbody>
+                        <tr><td>Calories</td><td>380 kcal</td><td>19%</td></tr>
+                        <tr><td>Total Fat</td><td>10g</td><td>15%</td></tr>
+                        <tr><td>Saturated Fat</td><td>2g</td><td>10%</td></tr>
+                        <tr><td>Carbohydrates</td><td>12g</td><td>4%</td></tr>
+                        <tr><td>Protein</td><td>50g</td><td>100%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tips-section">
+                <h3>Chef's Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-item">💡 Use fresh vegetables for the best crunch.</div>
+                    <div class="tip-item">🥄 Add chili flakes if you like a spicy kick.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Recipes -->
+<section class="related-recipes">
+    <div class="container">
+        <h2 class="section-title">More Dinner Recipes</h2>
+        <div class="related-grid">
+            <div class="related-recipe" onclick="window.location.href='./Grilled_Salmon_with_Veggies.html'">
+                <img src="./Grilled_Salmon_with_Veggies.html" alt="Grilled Salmon with Veggies" class="related-image">
+                <h4>Grilled Salmon with Veggies</h4>
+            </div>
+            <div class="related-recipe" onclick="window.location.href='./Lentil_Curry_Bowl.html'">
+                <img src="./Lentil_Curry_Bowl.webp" alt="Lentil Curry Bowl" class="related-image">
+                <h4>Lentil Curry Bowl</h4>
+            </div>
+            <div class="related-recipe" onclick="window.location.href='./Zucchini_Chicken_Pasta.html'">
+                <img src="./Zucchini_Chicken_Pasta.jpg" alt="Zucchini Chicken Pasta" class="related-image">
+                <h4>Zucchini Chicken Pasta</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+ <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="./Icon.png" alt="GreenBite Logo" class="footer-logo-img">
+                        <span class="footer-logo-text">GreenBite</span>
+                    </div>
+                    <p class="footer-tagline">Your journey to healthy living starts here</p>
+                </div>
+                
+                <div class="footer-nav">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="./recipes_page.html">Recipes</a>
+                        <a href="./Calculator_page.html">Calculator</a>
+                        <a href="./Workout_page.html">Workouts</a>
+                        <a href="./Mindfulness_page.html">Mindfulness</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="./Contact_page.html">Contact Us</a>
+                        <a href="#" id="scrollToNewsletter">Newsletter</a>
+                    </div>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get healthy tips delivered to your inbox</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                placeholder="Your email address" 
+                                required 
+                                class="newsletter-input"
+                                id="newsletterEmail"
+                            >
+                            <button type="submit" class="newsletter-btn">Join</button>
+                        </div>
+                    </form>
+                    <div class="newsletter-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <p>&copy; 2025 GreenBite. All rights reserved.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Email">✉</a>
+                    <a href="#" class="social-icon" aria-label="Contact">📞</a>
+                    <a href="#" class="social-icon" aria-label="Website">🌐</a>
+                </div>
+            </div>
+        </div>
+    </footer>        
+</body>
+</html>
